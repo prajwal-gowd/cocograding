@@ -51,6 +51,29 @@ def validate_image(file):
     except Exception as e:
         return False, f"Invalid image file: {str(e)}"
 
+def normalize_grade(label: str) -> str:
+    """Normalize predicted labels to 'Grade A', 'Grade B', or 'Grade C'."""
+    if not label:
+        return label
+    l = label.strip()
+    # Handle purity phrases
+    if l.lower() in ['high purity', 'high', 'high_quality']:
+        return 'Grade A'
+    if l.lower() in ['medium purity', 'medium']:
+        return 'Grade B'
+    if l.lower() in ['low purity', 'low']:
+        return 'Grade C'
+    # Handle underscore forms like 'Grade_A'
+    l2 = l.replace('_', ' ')
+    # Normalize case
+    if l2.lower() in ['grade a', 'a']:
+        return 'Grade A'
+    if l2.lower() in ['grade b', 'b']:
+        return 'Grade B'
+    if l2.lower() in ['grade c', 'c']:
+        return 'Grade C'
+    return l
+
 @app.route('/')
 def home():
     """Displays upload page (HTML form)"""
@@ -98,6 +121,7 @@ def upload_and_predict():
         # Run prediction
         try:
             label, confidence = predict_purity(path)
+            label = normalize_grade(label)
         except Exception as e:
             flash(f'Prediction error: {str(e)}', 'error')
             return redirect(url_for('home'))
@@ -141,6 +165,7 @@ def predict_with_cloud():
         # Run cloud prediction
         try:
             label, confidence = predict_with_cloud_api(path)
+            label = normalize_grade(label)
         except Exception as e:
             return jsonify({'error': f'Cloud prediction error: {str(e)}'}), 500
         

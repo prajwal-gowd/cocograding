@@ -166,13 +166,13 @@ def predict_with_cloud_api(image_path):
         low_score = sum(score for desc, score in zip(label_descriptions, label_scores) 
                        if any(keyword in desc for keyword in low_purity_keywords))
         
-        # Determine purity level based on highest score
+        # Determine grade based on highest score
         if high_score > medium_score and high_score > low_score:
-            return 'High Purity', round(min(high_score * 100, 95), 2)
+            return 'Grade A', round(min(high_score * 100, 95), 2)
         elif medium_score > low_score:
-            return 'Medium Purity', round(min(medium_score * 100, 90), 2)
+            return 'Grade B', round(min(medium_score * 100, 90), 2)
         else:
-            return 'Low Purity', round(min(low_score * 100, 85), 2)
+            return 'Grade C', round(min(low_score * 100, 85), 2)
             
     except ImportError:
         print("⚠️ Google Cloud Vision API not available. Install with: pip install google-cloud-vision")

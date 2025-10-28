@@ -34,10 +34,10 @@
             </div>
             <div>
                 <div class="section">
-                    <div class="purity-badge {% if label == 'High Purity' %}purity-high{% elif label == 'Medium Purity' %}purity-medium{% else %}purity-low{% endif %}">
-                        {% if label == 'High Purity' %}
+                    <div class="purity-badge {% if label == 'Grade A' %}purity-high{% elif label == 'Grade B' %}purity-medium{% else %}purity-low{% endif %}">
+                        {% if label == 'Grade A' %}
                             High Purity
-                        {% elif label == 'Medium Purity' %}
+                        {% elif label == 'Grade B' %}
                             Medium Purity
                         {% else %}
                             Low Purity
@@ -48,7 +48,7 @@
                 <div class="section">
                     <div class="conf-label" style="color: var(--muted); font-weight:600; margin-bottom:8px;">Confidence Level</div>
                     <div class="conf-bar">
-                        <div class="conf-fill {% if label == 'High Purity' %}conf-high{% elif label == 'Medium Purity' %}conf-medium{% else %}conf-low{% endif %}" style="width: {{ confidence }}%"></div>
+                        <div class="conf-fill {% if label == 'Grade A' %}conf-high{% elif label == 'Grade B' %}conf-medium{% else %}conf-low{% endif %}" style="width: {{ confidence }}%"></div>
                     </div>
                     <div style="margin-top:6px; font-weight:700; color: var(--text);">{{ confidence }}%</div>
                 </div>
@@ -62,7 +62,7 @@
             </div>
         </div>
 
-        {% if label == 'High Purity' %}
+        {% if label == 'Grade A' %}
         <div class="section card card-pad" style="border-left:4px solid var(--success);">
             <h2>Excellent Quality</h2>
             <ul>
@@ -71,7 +71,7 @@
                 <li>Recommended for direct consumption</li>
             </ul>
         </div>
-        {% elif label == 'Medium Purity' %}
+        {% elif label == 'Grade B' %}
         <div class="section card card-pad" style="border-left:4px solid var(--warning);">
             <h2>Good Quality</h2>
             <ul>
